@@ -27,8 +27,8 @@ Para verlo exactamente como en Cloudflare (direcciones como `/menu` y la página
 ## Estructura
 
 ```
-index.html                  Inicio (historia de la marca): portada, Nuestra historia, Nuestra visión, Origen y calidad, Nuestros espacios, Visítanos (3 sucursales), Momentos
-menu.html                   Destacados en video + carta completa (transcrita del menú oficial en PDF)
+index.html                  Inicio: portada, Origen y calidad, Nuestra visión, Destacados, Nuestros espacios, Visítanos (3 sucursales), Momentos
+menu.html                   Carta completa (transcrita del menú oficial en PDF), fichas de origen y pedidos por PedidosYa
 404.html                    Página para direcciones que no existen
 assets/css/styles.css       Sistema de diseño (colores, tipografía, animaciones)
 assets/js/app.js            Animaciones, videos, horarios de sucursales e interacciones
@@ -61,15 +61,11 @@ Los enlaces de Google Maps abren las fichas oficiales de cada sucursal.
 
 ## Historia de la marca (inicio)
 
-La portada cuenta la historia, la visión y la filosofía de Momoto; los productos viven en el menú.
+Orden de la portada (pedido por Kevin): portada con el video del V60 → Origen y calidad → Nuestra visión → Destacados → Nuestros espacios → Visítanos → Momentos.
 
-- **Nuestra historia:** nació en plena pandemia, en un garaje, con una moka italiana y pedidos a domicilio; hoy son tres sucursales y doce colaboradores (datos de la nota de Forbes). Cierra con los reconocimientos, el más reciente primero:
-  - Momoto Café, ganador de los [Connecta Awards Nicaragua 2026](https://www.myt.connectab2b.com/post/connecta-awards-nicaragua-2026-celebr%C3%B3-el-liderazgo-y-la-excelencia-del-sector-empresarial) en la categoría Iniciativa Pyme (23 de noviembre de 2026; organizan ConnectaB2B y Mercados y Tendencias).
-  - Kevin Castillo Canales en el [30 Under 30 de Forbes Centroamérica 2026](https://forbescentroamerica.com/2026/07/07/estos-son-los-30-under-30-forbes-centroamerica-2026/).
-  - Para agregar otro, copia un `<li>` dentro de `<ul class="panel-press">` en `index.html` y ponlo de primero. El premio también está en los datos estructurados (`"award"` en el JSON-LD del `<head>`).
+- **Reconocimiento:** el sello de los [Connecta Awards Nicaragua 2026](https://www.myt.connectab2b.com/post/connecta-awards-nicaragua-2026-celebr%C3%B3-el-liderazgo-y-la-excelencia-del-sector-empresarial) (Ganador, categoría Iniciativa Pyme) está en el footer de las dos páginas y enlaza a la nota. Es un sello tipográfico; si Connecta entrega su insignia oficial, se reemplaza el `<svg class="footer-award-seal">`. También está en los datos estructurados (`"award"` en el JSON-LD).
 - **Nuestra visión:** un panel más, con video de fondo, que sale del pitch de Kevin adaptado para clientes:
-  - El titular: "De Nicaragua para el mundo".
-  - La idea central: "Nicaragua no solo puede exportar granos de café. Puede exportar una experiencia completa."
+  - Sin titular grande: la frase "Nicaragua no solo puede exportar granos de café. Puede exportar una experiencia completa." es el foco del panel.
   - La meta: ser la primera cadena de cafeterías nacida en Nicaragua reconocida en el mundo, creciendo con intención y sin perder la esencia.
   - Los tres pilares, solo con su nombre: café de especialidad, espacios que conectan y una misma experiencia. Cada uno se desarrolla en el panel siguiente: Origen y calidad, Nuestros espacios y Visítanos.
   - Los datos de mercado y el modelo de expansión del pitch son para inversionistas y no van en la web pública.
@@ -77,15 +73,15 @@ La portada cuenta la historia, la visión y la filosofía de Momoto; los product
 - **Origen y calidad:** trabajo directo con fincas de Nicaragua, asesoría a productores (nuevas variedades, Taza de Excelencia) y la ficha de origen. Su botón, «Conoce las fincas», lleva a las fichas de origen del menú.
 - **Nuestros espacios (Un plan de todos los días):** frases de los propios Reels de Momoto ("El café no siempre se trata de energía…", "Si llueve. Si hace frío…") y la idea de hospitalidad del pitch.
 
-## Destacados del menú
+## Destacados (en la portada)
 
-Arriba de la carta hay un bloque con tres productos (Coffee Spritz, Iced Latte y Latte): un video a la vez, con transición, que avanza solo cada 7 segundos. Se detiene al pasar el puntero o al tocar un producto, y se pausa cuando no está en pantalla. Cada producto tiene su precio y un enlace a su lugar en la carta.
+En la portada, después de la visión, hay un bloque con tres productos (Coffee Spritz, Iced Latte y Latte): un video a la vez, con transición, que avanza solo cada 7 segundos. Se detiene al pasar el puntero o al tocar un producto, y se pausa cuando no está en pantalla. Sin precios (viven en el menú); cada producto tiene un enlace a su lugar en la carta.
 
 Para cambiar un producto destacado:
 
 1. Exporta el video en 4:5 (720×900), MP4 H.264, sin audio, de 4 a 10 segundos: `assets/video/feat-NOMBRE.mp4`.
 2. Guarda su primer cuadro como póster: `assets/img/feat-NOMBRE.jpg`.
-3. En `menu.html`, dentro de `<section class="featured">`, cambia el video, el texto (nombre, descripción, precio), el enlace y el nombre de su pestaña.
+3. En `index.html`, dentro de `<section class="featured">`, cambia el video, el texto (nombre y descripción), el enlace y el nombre de su pestaña.
 
 ## Carta
 
@@ -125,7 +121,7 @@ Enlaces directos: `menu.html#fincas` abre el menú en las fichas (ahí lleva el 
 - **Colores:** negro `#0b0b0b`, blanco hueso `#f4f2ed` y papel `#f6f4ef` para la carta. Todo está en `:root` de `assets/css/styles.css`.
 - **Tipografías:** Raleway (Google Fonts) y **Beautifully Delicious Script**.
   - Beautifully Delicious Script es una fuente comercial. El logo usa el trazo vectorial del PDF.
-  - Para los acentos en script del sitio hace falta su licencia web. Mientras tanto se usa Ms Madi, que es libre y muy parecida.
+  - Mientras no haya licencia web, la script solo aparece en el logo (vector oficial). Los encabezados de la carta ("Bienvenidos", "Postres") van en Raleway, porque Kevin notó que la fuente alternativa no era la de la marca.
   - Cuando tengan el `.woff2`, colóquenlo en `assets/fonts/` y descomenten el `@font-face` al inicio de `styles.css`.
 
 ## Videos y fotos
@@ -134,13 +130,12 @@ Todo el material viene del álbum oficial de Momoto.
 
 | Sección | Video | Contenido |
 | --- | --- | --- |
-| Portada | `hero` | Vertido del AeroPress |
-| Nuestra historia | `historia` | V60 |
-| Nuestra visión | `vision` | Toma cenital: café vertido sobre hielo entre vasos Momoto. En horizontal va girada 90° (es una toma desde arriba), así conserva la resolución y el vaso queda a la derecha del texto |
+| Portada | `hero` | V60 (era el video de "Nació en un garaje") |
+| Nuestra visión | `vision` | Vertido del AeroPress (era el video de la portada) |
 | Origen y calidad | `origen` | Llega la bandeja y el cliente lee la ficha de origen |
 | Nuestros espacios | `diario` | Montaje: un sorbo, la laptop, una persona sentada |
 | Visítanos | `visitanos` | Vaso de Momoto saliendo por la puerta |
-| Menú · Destacados | `feat-spritz`, `feat-iced`, `feat-latte` | Coffee Spritz, Iced Latte y Latte (4:5) |
+| Portada · Destacados | `feat-spritz`, `feat-iced`, `feat-latte` | Coffee Spritz, Iced Latte (la toma cenital del iced latte entre vasos Momoto, recortada a 4:5) y Latte |
 
 Cada tramo se eligió sin los textos sobreimpresos de los Reels. **Colorimetría:** todos los videos comparten el mismo tono cálido y natural. El Coffee Spritz venía mucho más saturado (saturación media 0.75 frente a 0.25–0.54 del resto), así que se corrigió para igualarlo (`eq=saturation=0.72:gamma=1.2:contrast=0.95` + un toque cálido). Si se agregan videos nuevos, conviene mantener ese mismo tono.
 
@@ -188,7 +183,7 @@ El sitio se publica gratis en Cloudflare Workers. No hay que compilar nada: Clou
 
 ## Pendiente de confirmar
 
-- **Mención de Forbes con el nombre del fundador:** confirmar con Kevin que quiere que aparezca así en la portada.
+- **Enlace de PedidosYa:** el botón "Ordenar en PedidosYa" del menú abre la página de PedidosYa Nicaragua. Hace falta el enlace de la tienda de Momoto para ponerlo en `menu.html` (bloque `menu-order`).
 - **Texto de Nuestra visión:** es una adaptación del pitch. Conviene que Kevin apruebe la redacción final, sobre todo la meta pública de "ser la primera cadena de cafeterías nacida en Nicaragua reconocida en el mundo".
 - **Fichas de origen:**
   - El proceso de La Esperanza va en español en la web («Natural anaeróbico»); en la ficha impresa está en inglés («Natural Anaerobic»).
@@ -200,7 +195,7 @@ El sitio se publica gratis en Cloudflare Workers. No hay que compilar nada: Clou
 ## Créditos
 
 - Fotos y videos: material oficial de Momoto Café.
-- Historia: [Forbes Centroamérica, 30 Under 30 2026](https://forbescentroamerica.com/2026/07/07/estos-son-los-30-under-30-forbes-centroamerica-2026/), [Mercados y Tendencias, Connecta Awards Nicaragua 2026](https://www.myt.connectab2b.com/post/connecta-awards-nicaragua-2026-celebr%C3%B3-el-liderazgo-y-la-excelencia-del-sector-empresarial) y [TN8](https://www.tn8.tv/nacionales/momoto-cafe-el-cielo-para-los-amantes-de-las-bebidas-a-base-del-grano-de-oro/).
+- Historia: [Mercados y Tendencias, Connecta Awards Nicaragua 2026](https://www.myt.connectab2b.com/post/connecta-awards-nicaragua-2026-celebr%C3%B3-el-liderazgo-y-la-excelencia-del-sector-empresarial) y [TN8](https://www.tn8.tv/nacionales/momoto-cafe-el-cielo-para-los-amantes-de-las-bebidas-a-base-del-grano-de-oro/).
 - [Swiper](https://swiperjs.com) 11.1.14 (galería del inicio), licencia MIT (`assets/vendor/swiper/LICENSE`).
 - Íconos: [Feather](https://feathericons.com) (MIT) y [Tabler Icons](https://tabler.io/icons) (MIT, ícono de WhatsApp).
-- Fuentes: Raleway y Ms Madi (SIL Open Font License), servidas por Google Fonts.
+- Fuentes: Raleway (SIL Open Font License), servida por Google Fonts.

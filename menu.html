@@ -19,7 +19,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Ms+Madi&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap">
 
     <link rel="stylesheet" href="assets/css/styles.css">
 
@@ -42,7 +42,7 @@
 
         <nav class="header-nav" aria-label="Navegación principal">
             <a href="menu.html" class="nav-link is-active" aria-current="page">Menú</a>
-            <a href="index.html#nosotros" class="nav-link">Nosotros</a>
+            <a href="index.html#origen" class="nav-link">Nosotros</a>
             <a href="index.html#visitanos" class="nav-link">Visítanos</a>
             <a href="https://wa.me/50586568304" class="nav-cta" target="_blank" rel="noopener">Escríbenos</a>
         </nav>
@@ -56,7 +56,7 @@
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
         <nav class="mobile-menu-nav" aria-label="Navegación móvil">
             <a href="menu.html" class="mobile-link">Menú</a>
-            <a href="index.html#nosotros" class="mobile-link">Nosotros</a>
+            <a href="index.html#origen" class="mobile-link">Nosotros</a>
             <a href="index.html#momentos" class="mobile-link">Momentos</a>
             <a href="index.html#visitanos" class="mobile-link">Visítanos</a>
             <a href="https://wa.me/50586568304" class="mobile-link" target="_blank" rel="noopener">WhatsApp</a>
@@ -84,13 +84,11 @@
     <div class="page-hero-overlay"></div>
     <div class="page-hero-content">
         <h1 class="page-hero-title" data-split-chars data-char-delay="110" data-char-start="150">Menú</h1>
-        <span class="page-hero-script" data-write style="transition-delay: 0.7s" aria-hidden="true">hecho con calma</span>
         <p class="page-hero-subtitle" data-reveal data-delay="4">Espresso bar · Brunch · Cócteles</p>
     </div>
 </section>
 
 <nav class="menu-nav" id="menuNav" aria-label="Secciones del menú">
-    <a href="#destacados" class="menu-nav-link" data-menu-nav="destacados">Destacados</a>
     <a href="#espresso" class="menu-nav-link" data-menu-nav="espresso">Espresso bar</a>
     <a href="#matcha" class="menu-nav-link" data-menu-nav="matcha">Matcha</a>
     <a href="#smoothies" class="menu-nav-link" data-menu-nav="smoothies">Smoothies</a>
@@ -104,49 +102,6 @@
 </nav>
 
 <!-- ===========================================
-     DESTACADOS: un video a la vez, con transición.
-     Para cambiar un producto: video 4:5 (720×900) en assets/video/feat-*.mp4,
-     su póster en assets/img/feat-*.jpg y su texto aquí abajo.
-     =========================================== -->
-<section class="featured" id="destacados" data-menu-section="destacados" aria-label="Productos destacados">
-    <div class="featured-inner">
-        <div class="featured-media" aria-hidden="true">
-            <video class="featured-video is-active" muted loop playsinline preload="none" poster="assets/img/feat-spritz.jpg" data-src="assets/video/feat-spritz.mp4"></video>
-            <video class="featured-video" muted loop playsinline preload="none" poster="assets/img/feat-iced.jpg" data-src="assets/video/feat-iced.mp4"></video>
-            <video class="featured-video" muted loop playsinline preload="none" poster="assets/img/feat-latte.jpg" data-src="assets/video/feat-latte.mp4"></video>
-        </div>
-        <div class="featured-body">
-            <span class="section-label">Destacados</span>
-            <div class="featured-slides">
-                <div class="featured-slide is-active" id="feat-1" role="tabpanel" aria-labelledby="feat-tab-1">
-                    <h2 class="featured-name">Coffee Spritz</h2>
-                    <p class="featured-desc">Espresso, naranja navel, Kahlúa, agua tónica y romero.</p>
-                    <p class="featured-price">C$250</p>
-                    <a class="featured-link" href="#cocteles">Ver en la carta</a>
-                </div>
-                <div class="featured-slide" id="feat-2" role="tabpanel" aria-labelledby="feat-tab-2" aria-hidden="true" inert>
-                    <h2 class="featured-name">Iced Latte</h2>
-                    <p class="featured-desc">Espresso y leche de tu elección, sobre cubos de hielo.</p>
-                    <p class="featured-price">C$125</p>
-                    <a class="featured-link" href="#helado">Ver en la carta</a>
-                </div>
-                <div class="featured-slide" id="feat-3" role="tabpanel" aria-labelledby="feat-tab-3" aria-hidden="true" inert>
-                    <h2 class="featured-name">Latte</h2>
-                    <p class="featured-desc">Espresso con leche vaporizada.</p>
-                    <p class="featured-price">C$110</p>
-                    <a class="featured-link" href="#caliente">Ver en la carta</a>
-                </div>
-            </div>
-            <div class="featured-tabs" role="tablist" aria-label="Productos destacados">
-                <button class="featured-tab is-active" role="tab" id="feat-tab-1" aria-selected="true" aria-controls="feat-1"><span class="featured-num">01</span>Coffee Spritz<span class="featured-bar"><span></span></span></button>
-                <button class="featured-tab" role="tab" id="feat-tab-2" aria-selected="false" aria-controls="feat-2" tabindex="-1"><span class="featured-num">02</span>Iced Latte<span class="featured-bar"><span></span></span></button>
-                <button class="featured-tab" role="tab" id="feat-tab-3" aria-selected="false" aria-controls="feat-3" tabindex="-1"><span class="featured-num">03</span>Latte<span class="featured-bar"><span></span></span></button>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ===========================================
      CARTA (transcrita del menú oficial en PDF)
      Para cambiar un precio o un producto, edita su <li class="menu-item">.
      ★ = recomendado de la casa · hoja = vegetariano
@@ -155,10 +110,17 @@
     <div class="menu-body">
 
         <p class="menu-intro" data-reveal>
-            <span class="script">Bienvenidos</span>
+            <span class="menu-heading">Bienvenidos</span>
             Precios en córdobas. La disponibilidad puede variar según la sucursal.
             <span class="menu-legend"><span aria-hidden="true">★</span> Recomendados de la casa</span>
         </p>
+
+        <!-- PEDIDOS A DOMICILIO (PedidosYa)
+             Cambiar el enlace por el de la tienda de Momoto en PedidosYa; hoy abre la página de PedidosYa Nicaragua. -->
+        <aside class="menu-order" data-reveal aria-label="Pedidos a domicilio">
+            <p class="menu-order-text"><span class="menu-order-title">¿Lo quieres en casa?</span>Pide a domicilio por PedidosYa.</p>
+            <a class="menu-order-btn" href="https://www.pedidosya.com.ni/" target="_blank" rel="noopener">Ordenar en PedidosYa</a>
+        </aside>
 
         <!-- ESPRESSO BAR -->
         <section class="menu-section" id="espresso" data-menu-section="espresso">
@@ -1071,7 +1033,7 @@
             </ul>
 
             <div class="menu-dessert" data-reveal>
-                <span class="script">Postres</span>
+                <span class="menu-heading">Postres</span>
                 <p>Pregunta por nuestros postres del día.</p>
             </div>
         </section>
@@ -1115,22 +1077,38 @@
                 <p class="footer-col-title">Explora</p>
                 <ul class="footer-links">
                     <li><a href="menu.html">Menú</a></li>
-                    <li><a href="index.html#nosotros">Nosotros</a></li>
+                    <li><a href="index.html#origen">Nosotros</a></li>
                     <li><a href="index.html#vision">Visión</a></li>
+                    <li><a href="index.html#destacados">Destacados</a></li>
                     <li><a href="index.html#momentos">Momentos</a></li>
                     <li><a href="index.html#visitanos">Sucursales</a></li>
                 </ul>
             </div>
 
             <div class="footer-col footer-col--cta">
-                <p class="footer-cta-title">¿Se te antojó un café?</p>
-                <p class="footer-cta-text">Escríbenos por WhatsApp para cualquier consulta, o síguenos en Instagram para enterarte de todo lo nuevo.</p>
+                <p class="footer-cta-title">Contáctanos</p>
+                <p class="footer-cta-text">Solicita más información por WhatsApp, o síguenos en Instagram para enterarte de todo lo nuevo.</p>
                 <div class="footer-cta-actions">
                     <a class="btn-outline" href="https://wa.me/50586568304" target="_blank" rel="noopener">WhatsApp</a>
                     <a class="btn-outline" href="https://www.instagram.com/momotocafenic/" target="_blank" rel="noopener">Instagram</a>
                 </div>
             </div>
         </div>
+
+        <!-- Reconocimiento: Connecta Awards Nicaragua 2026. Sello tipográfico; si Connecta entrega su insignia oficial, va aquí. -->
+        <a class="footer-award" href="https://www.myt.connectab2b.com/post/connecta-awards-nicaragua-2026-celebr%C3%B3-el-liderazgo-y-la-excelencia-del-sector-empresarial" target="_blank" rel="noopener" aria-label="Momoto Café, ganador de los Connecta Awards Nicaragua 2026 en la categoría Iniciativa Pyme. Leer la nota">
+            <svg class="footer-award-seal" viewBox="0 0 120 120" aria-hidden="true">
+                <defs><path id="awardRing" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
+                <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="0.7"/>
+                <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                <text font-size="8" font-weight="600" letter-spacing="2.4" fill="currentColor"><textPath href="#awardRing" textLength="280" lengthAdjust="spacing">CONNECTA AWARDS · NICARAGUA 2026 ·</textPath></text>
+                <text x="60" y="53" text-anchor="middle" font-size="6.4" font-weight="600" letter-spacing="1.6" fill="currentColor">GANADOR</text>
+                <line x1="50" y1="58.5" x2="70" y2="58.5" stroke="currentColor" stroke-width="0.5"/>
+                <text x="60" y="67" text-anchor="middle" font-size="5.6" letter-spacing="0.9" fill="currentColor">INICIATIVA</text>
+                <text x="60" y="75" text-anchor="middle" font-size="5.6" letter-spacing="0.9" fill="currentColor">PYME</text>
+            </svg>
+            <span class="footer-award-text"><span class="footer-award-name">Connecta Awards Nicaragua 2026</span>Ganador · Iniciativa Pyme</span>
+        </a>
 
         <div class="footer-bottom">
             <p>&copy; <span data-year>2026</span> Momoto Café · Managua, Nicaragua</p>
