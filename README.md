@@ -27,7 +27,7 @@ Para verlo exactamente como en Cloudflare (direcciones como `/menu` y la página
 ## Estructura
 
 ```
-index.html                  Inicio: portada, Origen y calidad, Nuestra visión, Destacados, Nuestros espacios, Visítanos (3 sucursales), Momentos
+index.html                  Inicio: portada, Origen y calidad, Nuestra visión, Nuestros espacios, Visítanos (3 sucursales), Momentos
 menu.html                   Carta completa (transcrita del menú oficial en PDF), fichas de origen y pedidos por PedidosYa
 404.html                    Página para direcciones que no existen
 assets/css/styles.css       Sistema de diseño (colores, tipografía, animaciones)
@@ -61,7 +61,7 @@ Los enlaces de Google Maps abren las fichas oficiales de cada sucursal.
 
 ## Historia de la marca (inicio)
 
-Orden de la portada (pedido por Kevin): portada con el video del V60 → Origen y calidad → Nuestra visión → Destacados → Nuestros espacios → Visítanos → Momentos.
+Orden de la portada (pedido por Kevin): portada con el video del V60 → Origen y calidad → Nuestra visión → Nuestros espacios → Visítanos → Momentos.
 
 - **Reconocimiento:** el sello de los [Connecta Awards Nicaragua 2026](https://www.myt.connectab2b.com/post/connecta-awards-nicaragua-2026-celebr%C3%B3-el-liderazgo-y-la-excelencia-del-sector-empresarial) (Ganador, categoría Iniciativa Pyme) está en el footer de las dos páginas y enlaza a la nota. Es un sello tipográfico; si Connecta entrega su insignia oficial, se reemplaza el `<svg class="footer-award-seal">`. También está en los datos estructurados (`"award"` en el JSON-LD).
 - **Nuestra visión:** un panel más, con video de fondo, que sale del pitch de Kevin adaptado para clientes:
@@ -73,15 +73,9 @@ Orden de la portada (pedido por Kevin): portada con el video del V60 → Origen 
 - **Origen y calidad:** trabajo directo con fincas de Nicaragua, asesoría a productores (nuevas variedades, Taza de Excelencia) y la ficha de origen. Su botón, «Conoce las fincas», lleva a las fichas de origen del menú.
 - **Nuestros espacios (Un plan de todos los días):** frases de los propios Reels de Momoto ("El café no siempre se trata de energía…", "Si llueve. Si hace frío…") y la idea de hospitalidad del pitch.
 
-## Destacados (en la portada)
+## Destacados
 
-En la portada, después de la visión, hay un bloque con tres productos (Coffee Spritz, Iced Latte y Latte): un video a la vez, con transición, que avanza solo cada 7 segundos. Se detiene al pasar el puntero o al tocar un producto, y se pausa cuando no está en pantalla. Sin precios (viven en el menú); cada producto tiene un enlace a su lugar en la carta.
-
-Para cambiar un producto destacado:
-
-1. Exporta el video en 4:5 (720×900), MP4 H.264, sin audio, de 4 a 10 segundos: `assets/video/feat-NOMBRE.mp4`.
-2. Guarda su primer cuadro como póster: `assets/img/feat-NOMBRE.jpg`.
-3. En `index.html`, dentro de `<section class="featured">`, cambia el video, el texto (nombre y descripción), el enlace y el nombre de su pestaña.
+El bloque de destacados (Coffee Spritz, Iced Latte y Latte) se quitó de la portada: su fondo negro sólido cortaba el recorrido de videos. Los videos siguen en `assets/video/feat-*.mp4`, y su código (`.featured` en `styles.css` y `app.js`) queda listo por si se vuelve a usar, por ejemplo como un panel más con texto sobre video.
 
 ## Carta
 
@@ -135,7 +129,7 @@ Todo el material viene del álbum oficial de Momoto.
 | Origen y calidad | `origen` | Llega la bandeja y el cliente lee la ficha de origen |
 | Nuestros espacios | `diario` | Montaje: un sorbo, la laptop, una persona sentada |
 | Visítanos | `visitanos` | Vaso de Momoto saliendo por la puerta |
-| Portada · Destacados | `feat-spritz`, `feat-iced`, `feat-latte` | Coffee Spritz, Iced Latte (la toma cenital del iced latte entre vasos Momoto, recortada a 4:5) y Latte |
+| Destacados (sin usar por ahora) | `feat-spritz`, `feat-iced`, `feat-latte` | Coffee Spritz, Iced Latte (la toma cenital del iced latte entre vasos Momoto, recortada a 4:5) y Latte |
 
 Cada tramo se eligió sin los textos sobreimpresos de los Reels. **Colorimetría:** todos los videos comparten el mismo tono cálido y natural. El Coffee Spritz venía mucho más saturado (saturación media 0.75 frente a 0.25–0.54 del resto), así que se corrigió para igualarlo (`eq=saturation=0.72:gamma=1.2:contrast=0.95` + un toque cálido). Si se agregan videos nuevos, conviene mantener ese mismo tono.
 
